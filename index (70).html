@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <script src="https://prophetalongconstituent.com/c2/3f/24/c23f24350d924d6fcbce617a0def7283.js"></script>
+
+
+  <script src="https://telegram.org/js/telegram-web-app.js" async></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>ভাইরাল ভিডিও হাব</title>
+
+  <!-- Font Awesome 6 (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 10% 20%, rgba(0, 200, 83, 0.1) 0%, rgba(0, 0, 0, 0.95) 90%);
+      font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* অ্যানিমেটেড ব্যাকগ্রাউন্ড ইফেক্ট */
+    body::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><circle cx="50" cy="50" r="40" stroke="%2300c853" stroke-width="1" fill="none"/><circle cx="50" cy="50" r="30" stroke="%23ff6d00" stroke-width="1" fill="none"/><circle cx="50" cy="50" r="20" stroke="%234285f4" stroke-width="1" fill="none"/></svg>');
+      background-size: 300px 300px;
+      background-repeat: repeat;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 420px;
+      width: 100%;
+      background: rgba(18, 18, 18, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 40px;
+      padding: 25px 20px 30px 20px;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 200, 83, 0.2) inset;
+      position: relative;
+      z-index: 10;
+      transition: transform 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-5px);
+    }
+
+    /* প্রোফাইল কার্ড */
+    .profile-card {
+      text-align: center;
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .profile-pic {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid transparent;
+      background: linear-gradient(45deg, #00c853, #ff6d00, #4285f4) border-box;
+      -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      padding: 3px;
+      box-shadow: 0 10px 25px rgba(0, 200, 83, 0.3);
+      animation: glowPulse 2s infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      0% { box-shadow: 0 5px 15px rgba(0, 200, 83, 0.3); }
+      100% { box-shadow: 0 15px 30px rgba(255, 109, 0, 0.5); }
+    }
+
+    .title {
+      font-size: 26px;
+      font-weight: 700;
+      margin: 15px 0 5px;
+      background: linear-gradient(135deg, #00c853, #ff6d00, #4285f4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .subtitle {
+      color: #aaa;
+      font-size: 14px;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .subtitle i {
+      color: #ff6d00;
+      font-size: 16px;
+      animation: bounce 1s infinite alternate;
+    }
+
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-3px); }
+    }
+
+    /* বাটন গ্রিড */
+    .button-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 30px 0 25px;
+    }
+
+    .video-btn {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 60px;
+      padding: 8px 8px 8px 18px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      text-align: left;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .video-btn:hover {
+      background: linear-gradient(95deg, rgba(0,200,83,0.15), rgba(255,109,0,0.05));
+      border-color: rgba(0,200,83,0.5);
+      transform: scale(1.02) translateX(5px);
+      box-shadow: 0 15px 30px rgba(0,200,83,0.2);
+    }
+
+    .btn-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #1e1e1e, #2a2a2a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #00c853;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.5), 0 0 0 1px #333 inset;
+      transition: all 0.3s;
+    }
+
+    .video-btn:hover .btn-icon {
+      background: linear-gradient(145deg, #00c853, #00a844);
+      color: white;
+      transform: rotate(5deg) scale(1.1);
+    }
+
+    .btn-content {
+      flex: 1;
+    }
+
+    .btn-title {
+      font-weight: 600;
+      font-size: 17px;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .btn-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    .btn-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-meta i {
+      font-size: 10px;
+      color: #ff6d00;
+    }
+
+    .btn-arrow {
+      background: rgba(255,255,255,0.05);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 5px;
+      color: #00c853;
+      transition: all 0.3s;
+    }
+
+    .video-btn:hover .btn-arrow {
+      background: #00c853;
+      color: black;
+      transform: translateX(5px);
+    }
+
+    /* ওয়েবসাইট সেকশন */
+    .website-section {
+      background: rgba(66, 133, 244, 0.08);
+      border-radius: 40px;
+      padding: 20px 20px 15px;
+      margin-top: 25px;
+      border: 1px dashed rgba(66, 133, 244, 0.3);
+      text-align: center;
+    }
+
+    .website-section h3 {
+      color: #fff;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .website-section h3 i {
+      color: #4285f4;
+      font-size: 22px;
+    }
+
+    .website-btn {
+      background: linear-gradient(135deg, #4285f4, #5a9cff);
+      border: none;
+      color: white;
+      padding: 16px 20px;
+      width: 100%;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 10px 25px rgba(66, 133, 244, 0.4);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .website-btn:hover {
+      background: linear-gradient(135deg, #5a9cff, #4285f4);
+      transform: scale(1.02);
+      box-shadow: 0 15px 35px rgba(66, 133, 244, 0.6);
+    }
+
+    .website-btn i {
+      font-size: 22px;
+    }
+
+    /* ফুটার */
+    .footer {
+      margin-top: 25px;
+      text-align: center;
+      color: #666;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .footer span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .footer i {
+      color: #ff6d00;
+    }
+
+    /* লোডিং/টোস্ট */
+    .loading-toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e1e1e;
+      color: white;
+      padding: 14px 25px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 500;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 9999;
+      border-left: 4px solid #00c853;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      animation: slideUp 0.3s ease;
+      display: none;
+    }
+
+    .loading-toast.show {
+      display: flex;
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,0.2);
+      border-top-color: #00c853;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 20px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    /* ট্রেন্ডিং ব্যাজ */
+    .trending-badge {
+      background: #ff6d00;
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- প্রোফাইল কার্ড -->
+    <div class="profile-card">
+      <img class="profile-pic" src="https://i.ibb.co/1Gb0nfJg/IMG-20250629-082152-137.jpg" alt="Profile Picture">
+      <h1 class="title">🔥 ভাইরাল ভিডিও হাব 🔥</h1>
+      <div class="subtitle">
+        <i class="fas fa-bolt"></i>
+        <span>ট্রেন্ডিং ভিডিও এক ক্লিকেই</span>
+        <i class="fas fa-bolt"></i>
+      </div>
+    </div>
+    
+    <!-- বাটন গ্রিড -->
+    <div class="button-grid">
+      
+      <!-- বাটন ১ - ফেসবুক ভিডিও -->
+      <div class="video-btn" onclick="handleVideoClick('https://omg10.com/4/9717825')">
+        <div class="btn-icon"><i class="fab fa-facebook-f"></i></div>
+        <div class="btn-content">
+          <div class="btn-title">ফেসবুকের ভাইরাল ভিডিও <span class="trending-badge"><i class="fas fa-fire"></i> ট্রেন্ডিং</span></div>
+          <div class="btn-meta">
+            <span><i class="fas fa-eye"></i> ২.৫M ভিউ</span>
+            <span><i class="fas fa-clock"></i> ২:৩৪ মিনিট</span>
+          </div>
+        </div>
+        <div class="btn-arrow"><i class="fas fa-play"></i></div>
+      </div>
+      
+      <!-- বাটন ২ - ওথোই আপার -->
+      <div class="video-btn" onclick="handleVideoClick('https://omg10.com/4/9429975')">
+        <div class="btn-icon"><i class="fas fa-star"></i></div>
+        <div class="btn-content">
+          <div class="btn-title">ওথোই আপার ফুল ভিডিও</div>
+          <div class="btn-meta">
+            <span><i class="fas fa-eye"></i> ১.৮M ভিউ</span>
+            <span><i class="fas fa-clock"></i> ৫:১২ মিনিট</span>
+          </div>
+        </div>
+        <div class="btn-arrow"><i class="fas fa-play"></i></div>
+      </div>
+      
+      <!-- বাটন ৩ - আজকের ভাইরাল -->
+      <div class="video-btn" onclick="handleVideoClick('https://omg10.com/4/9429975')">
+        <div class="btn-icon"><i class="fas fa-fire"></i></div>
+        <div class="btn-content">
+          <div class="btn-title">আজকের ভাইরাল ভিডিও <span class="trending-badge">নতুন</span></div>
+          <div class="btn-meta">
+            <span><i class="fas fa-eye"></i> ৮৯০K ভিউ</span>
+            <span><i class="fas fa-clock"></i> ৩:২০ মিনিট</span>
+          </div>
+        </div>
+        <div class="btn-arrow"><i class="fas fa-play"></i></div>
+      </div>
+      
+      <!-- বাটন ৪ - সেলিব্রিটি ভিডিও -->
+      <div class="video-btn" onclick="handleVideoClick('https://omg10.com/4/9446627')">
+        <div class="btn-icon"><i class="fas fa-crown"></i></div>
+        <div class="btn-content">
+          <div class="btn-title">সেলিব্রিটি এক্সক্লুসিভ ভিডিও</div>
+          <div class="btn-meta">
+            <span><i class="fas fa-eye"></i> ৩.২M ভিউ</span>
+            <span><i class="fas fa-clock"></i> ৪:৪৫ মিনিট</span>
+          </div>
+        </div>
+        <div class="btn-arrow"><i class="fas fa-play"></i></div>
+      </div>
+      
+      <!-- বাটন ৫ - বাচ্চাদের ভিডিও -->
+      <div class="video-btn" onclick="handleVideoClick('https://omg10.com/4/9717825')">
+        <div class="btn-icon"><i class="fas fa-child"></i></div>
+        <div class="btn-content">
+          <div class="btn-title">বাচ্চাদের মজার ভিডিও</div>
+          <div class="btn-meta">
+            <span><i class="fas fa-eye"></i> ১.১M ভিউ</span>
+            <span><i class="fas fa-clock"></i> ২:১৫ মিনিট</span>
+          </div>
+        </div>
+        <div class="btn-arrow"><i class="fas fa-play"></i></div>
+      </div>
+      
+    </div>
+    
+    <!-- ওয়েবসাইট সেকশন -->
+    <div class="website-section">
+      <h3><i class="fas fa-globe"></i> আরও ইন্টারেস্টিং ভিডিও</h3>
+      <button class="website-btn" onclick="handleVideoClick('https://paidgropefree.vercel.app')">
+        <i class="fas fa-compass"></i> ভিজিট ওয়েবসাইট
+        <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+    
+    <!-- ফুটার -->
+    <div class="footer">
+      <span><i class="fas fa-video"></i> ৫০০+ ভিডিও</span>
+      <span><i class="fas fa-user"></i> ২M+ ইউজার</span>
+      <span><i class="fas fa-bolt"></i> লাইভ</span>
+    </div>
+    
+  </div>
+
+  <!-- লোডিং টোস্ট -->
+  <div class="loading-toast" id="loadingToast">
+    <div class="spinner"></div>
+    <span>অ্যাড চলছে... একটু অপেক্ষা করুন</span>
+  </div>
+
+  <script>
+    // ============================================
+    // গ্লোবাল ভেরিয়েবল
+    // ============================================
+    let redirectUrl = null;
+
+    // ============================================
+    // টোস্ট ম্যানেজার
+    // ============================================
+    const toast = document.getElementById('loadingToast');
+
+    function showToast(message, showSpinner = true) {
+      toast.innerHTML = showSpinner ? 
+        `<div class="spinner"></div><span>${message}</span>` : 
+        `<span>${message}</span>`;
+      toast.classList.add('show');
+    }
+
+    function hideToast() {
+      toast.classList.remove('show');
+    }
+
+    // ============================================
+    // Adsgram ফাংশন
+    // ============================================
+    window.showAdsgramAd = function(url) {
+      const blockId = "int-25441";
+      redirectUrl = url;
+      
+      // লোডিং টোস্ট দেখাই
+      showToast('অ্যাড চলছে... একটু অপেক্ষা করুন', false);
+      
+      if (typeof Adsgram === 'undefined') {
+        console.log('Adsgram SDK লোড হয়নি');
+        hideToast();
+        window.location.href = redirectUrl;
+        return;
+      }
+      
+      // Adsgram দেখাই
+      Adsgram.init({ blockId }).show()
+        .then(() => {
+          console.log('✅ Adsgram ad shown successfully');
+          localStorage.setItem('adWatched', Date.now());
+          hideToast();
+          // Adsgram শেষ - এখন রিডাইরেক্ট
+          window.location.href = redirectUrl;
+        })
+        .catch(error => {
+          console.log('❌ Adsgram ad error:', error);
+          hideToast();
+          // এরর হলেও রিডাইরেক্ট করব
+          window.location.href = redirectUrl;
+        });
+    };
+
+    // ============================================
+    // ভিডিও ক্লিক হ্যান্ডলার
+    // ============================================
+    function handleVideoClick(url) {
+      // সরাসরি Adsgram ফাংশন কল করি
+      window.showAdsgramAd(url);
+    }
+
+    // ============================================
+    // অটো রিডাইরেক্ট স্ক্রিপ্ট বন্ধ করা হল (কমেন্টেড)
+    // ============================================
+
+    console.log('✅ সিস্টেম রেডি: ক্লিক করলেই Adsgram, শেষ হলেই অটো রিডাইরেক্ট');
+
+    // ক্লিক ইফেক্টের জন্য ছোট অ্যানিমেশন
+    document.querySelectorAll('.video-btn, .website-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        let ripple = document.createElement('span');
+        ripple.classList.add('ripple');
+        this.appendChild(ripple);
+        
+        let x = e.clientX - e.target.getBoundingClientRect().left;
+        let y = e.clientY - e.target.getBoundingClientRect().top;
+        
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+        
+        setTimeout(() => {
+          ripple.remove();
+        }, 600);
+      });
+    });
+
+    // রিপল ইফেক্টের জন্য স্টাইল যোগ করা
+    const style = document.createElement('style');
+    style.textContent = `
+      .video-btn, .website-btn {
+        position: relative;
+        overflow: hidden;
+      }
+      .ripple {
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        animation: rippleAnim 0.6s ease-out;
+        pointer-events: none;
+        z-index: 5;
+      }
+      @keyframes rippleAnim {
+        to {
+          transform: translate(-50%, -50%) scale(4);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+
+</body>
+</html>
